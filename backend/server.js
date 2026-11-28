@@ -1,10 +1,11 @@
-﻿require("dotenv").config();
+require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
 const { Pool } = require("pg");
 const bcrypt = require("bcrypt");
 const multer = require("multer");
+const sharp = require("sharp");
 const jwt = require("jsonwebtoken");
 const path = require("path");
 const fs = require("fs");
@@ -414,6 +415,14 @@ const upload =
     },
   });
 
+const galleryUpload =
+  multer({
+    storage,
+    fileFilter,
+    limits: {
+      fileSize: 20 * 1024 * 1024,
+    },
+  });
 async function authenticateAdmin(
   req,
   res,
@@ -778,7 +787,7 @@ app.post(
               </p>
 
               <p>
-                — Shree Photo Studio Security
+                � Shree Photo Studio Security
               </p>
             </div>
           `,
@@ -1149,7 +1158,7 @@ app.post(
               </p>
 
               <p>
-                — Shree Photo Studio Security
+                � Shree Photo Studio Security
               </p>
             </div>
           `,
@@ -1885,49 +1894,213 @@ app.get(
   }
 );
 
-/* =========================
+﻿/* =========================
    GALLERY
 ========================= */
+
+const GALLERY_MAX_WIDTH = 2400;
+const GALLERY_THUMB_WIDTH = 900;
+
+async function processGalleryImage(
+  inputPath,
+  outputPath,
+  thumbnailPath
+) {
+  await sharp(inputPath)
+    .rotate()
+    .resize({
+      width: GALLERY_MAX_WIDTH,
+      height: GALLERY_MAX_WIDTH,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    .webp({
+      quality: 82,
+      effort: 4,
+    })
+    .toFile(outputPath);
+
+  await sharp(inputPath)
+    .rotate()
+    .resize({
+      width: GALLERY_THUMB_WIDTH,
+      height: GALLERY_THUMB_WIDTH,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    .webp({
+      quality: 78,
+      effort: 4,
+    })
+    .toFile(thumbnailPath);
+}
+
+function createGallerySlug(name) {
+  return String(name || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+async function getOrCreateGalleryAlbum(albumName, category) {
+  const cleanName = String(albumName || "").trim();
+
+  if (!cleanName) {
+    throw new Error("Album name is required.");
+  }
+
+  const slug = createGallerySlug(cleanName);
+
+  if (!slug) {
+    throw new Error("Invalid album name.");
+  }
+
+  const existing = await pool.query(
+    `
+      SELECT
+        id,
+        name,
+        slug,
+        category,
+        cover_image_url,
+        created_at
+      FROM gallery_albums
+      WHERE slug = $1
+      LIMIT 1
+    `,
+    [slug]
+  );
+
+  if (existing.rows.length > 0) {
+    return existing.rows[0];
+  }
+
+  const created = await pool.query(
+    `
+      INSERT INTO gallery_albums
+        (name, slug, category)
+      VALUES
+        ($1, $2, $3)
+      RETURNING
+        id,
+        name,
+        slug,
+        category,
+        cover_image_url,
+        created_at
+    `,
+    [cleanName, slug, category]
+  );
+
+  return created.rows[0];
+}
 
 app.get(
   "/api/gallery",
   async (req, res) => {
     try {
-      const result =
-        await pool.query(`
+      const result = await pool.query(`
+        SELECT
+          a.id,
+          a.name,
+          a.slug,
+          a.category,
+          a.cover_image_url,
+          a.created_at,
+          COUNT(g.id)::INTEGER AS photo_count
+        FROM gallery_albums a
+        LEFT JOIN gallery g
+          ON g.album_id = a.id
+        GROUP BY
+          a.id,
+          a.name,
+          a.slug,
+          a.category,
+          a.cover_image_url,
+          a.created_at
+        ORDER BY a.created_at DESC
+      `);
+
+      return res.json({
+        success: true,
+        albums: result.rows,
+      });
+    } catch (error) {
+      console.error("Gallery albums fetch error:", error);
+
+      return res.status(500).json({
+        success: false,
+        message: "Failed to load gallery.",
+      });
+    }
+  }
+);
+
+app.get(
+  "/api/gallery/album/:id",
+  async (req, res) => {
+    try {
+      const albumId = Number(req.params.id);
+
+      if (!Number.isInteger(albumId) || albumId <= 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid album ID.",
+        });
+      }
+
+      const albumResult = await pool.query(
+        `
+          SELECT
+            id,
+            name,
+            slug,
+            category,
+            cover_image_url,
+            created_at
+          FROM gallery_albums
+          WHERE id = $1
+          LIMIT 1
+        `,
+        [albumId]
+      );
+
+      if (albumResult.rows.length === 0) {
+        return res.status(404).json({
+          success: false,
+          message: "Album not found.",
+        });
+      }
+
+      const photosResult = await pool.query(
+        `
           SELECT
             id,
             title,
             category,
             image_url,
+            thumbnail_url,
+            album_id,
             created_at
           FROM gallery
+          WHERE album_id = $1
           ORDER BY created_at DESC
-        `);
-
-      const gallery =
-        result.rows.map(
-          (item) => ({
-            ...item,
-            image_url:
-              item.image_url,
-          })
-        );
-
-      res.json({
-        success: true,
-        gallery,
-      });
-    } catch (error) {
-      console.error(
-        "Gallery fetch error:",
-        error.message
+        `,
+        [albumId]
       );
 
-      res.status(500).json({
+      return res.json({
+        success: true,
+        album: albumResult.rows[0],
+        photos: photosResult.rows,
+      });
+    } catch (error) {
+      console.error("Gallery album fetch error:", error);
+
+      return res.status(500).json({
         success: false,
-        message:
-          "Failed to load gallery.",
+        message: "Failed to load album.",
       });
     }
   }
@@ -1936,129 +2109,187 @@ app.get(
 app.post(
   "/api/admin/gallery",
   authenticateAdmin,
-  upload.single("image"),
+  galleryUpload.single("image"),
   async (req, res) => {
-    let localPath = null;
-    let uploadedUrl = null;
+    let tempInputPath = null;
+    let optimizedPath = null;
+    let thumbnailPath = null;
+    let uploadedFullUrl = null;
+    let uploadedThumbnailUrl = null;
 
     try {
-      const {
-        title,
-        category,
-      } = req.body;
-
       if (!req.file) {
         return res.status(400).json({
           success: false,
-          message:
-            "Please select an image.",
+          message: "Please select an image.",
         });
       }
 
-      if (
-        !title ||
-        !category
-      ) {
+      const albumName = String(req.body.albumName || "").trim();
+      const category = String(req.body.category || "").trim();
+      const title =
+        String(req.body.title || "").trim() ||
+        "Gallery Photograph";
+
+      if (!albumName) {
         return res.status(400).json({
           success: false,
-          message:
-            "Title and category are required.",
+          message: "Album name is required.",
         });
       }
 
-      localPath =
-        req.file.path;
-
-      const ext =
-        path.extname(
-          req.file.originalname
-        ).toLowerCase();
-
-      const filename =
-        `gallery-${Date.now()}-${Math.round(
-          Math.random() * 1e9
-        )}${ext}`;
-
-      const storagePath =
-        `gallery/${filename}`;
-
-      uploadedUrl =
-        await uploadFileToSupabase(
-          localPath,
-          storagePath,
-          req.file.mimetype
-        );
-
-      const result =
-        await pool.query(
-          `
-          INSERT INTO gallery
-          (
-            title,
-            category,
-            image_url
-          )
-          VALUES
-          (
-            $1,
-            $2,
-            $3
-          )
-          RETURNING *
-          `,
-          [
-            title,
-            category,
-            uploadedUrl,
-          ]
-        );
-
-      if (
-        localPath &&
-        fs.existsSync(localPath)
-      ) {
-        fs.unlinkSync(
-          localPath
-        );
+      if (!category) {
+        return res.status(400).json({
+          success: false,
+          message: "Category is required.",
+        });
       }
 
-      localPath = null;
+      tempInputPath = req.file.path;
 
-      res.status(201).json({
-        success: true,
-        message:
-          "Gallery image uploaded successfully.",
-        gallery:
-          result.rows[0],
-      });
-    } catch (error) {
-      console.error(
-        "Gallery upload error:",
-        error.message
+      const uniqueId =
+        `${Date.now()}-${crypto.randomBytes(8).toString("hex")}`;
+
+      optimizedPath = path.join(
+        uploadsDir,
+        `gallery-${uniqueId}.webp`
       );
 
-      if (uploadedUrl) {
-        await deleteFromSupabase(
-          uploadedUrl
+      thumbnailPath = path.join(
+        uploadsDir,
+        `gallery-${uniqueId}-thumb.webp`
+      );
+
+      await processGalleryImage(
+        tempInputPath,
+        optimizedPath,
+        thumbnailPath
+      );
+
+      const album =
+        await getOrCreateGalleryAlbum(
+          albumName,
+          category
+        );
+
+      uploadedFullUrl =
+        await uploadToSupabase(
+          optimizedPath,
+          `gallery/gallery-${uniqueId}.webp`,
+          "image/webp"
+        );
+
+      uploadedThumbnailUrl =
+        await uploadToSupabase(
+          thumbnailPath,
+          `gallery/thumbnails/gallery-${uniqueId}-thumb.webp`,
+          "image/webp"
+        );
+
+      const inserted = await pool.query(
+        `
+          INSERT INTO gallery
+            (
+              album_id,
+              title,
+              category,
+              image_url,
+              thumbnail_url
+            )
+          VALUES
+            ($1, $2, $3, $4, $5)
+          RETURNING
+            id,
+            title,
+            category,
+            image_url,
+            thumbnail_url,
+            album_id,
+            created_at
+        `,
+        [
+          album.id,
+          title,
+          category,
+          uploadedFullUrl,
+          uploadedThumbnailUrl,
+        ]
+      );
+
+      const countResult = await pool.query(
+        `
+          SELECT COUNT(*)::INTEGER AS count
+          FROM gallery
+          WHERE album_id = $1
+        `,
+        [album.id]
+      );
+
+      if (countResult.rows[0].count === 1) {
+        await pool.query(
+          `
+            UPDATE gallery_albums
+            SET cover_image_url = $1
+            WHERE id = $2
+          `,
+          [
+            uploadedThumbnailUrl,
+            album.id,
+          ]
         );
       }
 
-      if (
-        localPath &&
-        fs.existsSync(localPath)
-      ) {
+      return res.status(201).json({
+        success: true,
+        message: "Gallery image uploaded successfully.",
+        gallery: inserted.rows[0],
+      });
+    } catch (error) {
+      console.error("Gallery upload error:", error);
+
+      if (uploadedFullUrl) {
         try {
-          fs.unlinkSync(
-            localPath
+          await deleteFromSupabase(uploadedFullUrl);
+        } catch (cleanupError) {
+          console.error(
+            "Failed to delete uploaded full image:",
+            cleanupError
           );
-        } catch {}
+        }
       }
 
-      res.status(500).json({
+      if (uploadedThumbnailUrl) {
+        try {
+          await deleteFromSupabase(uploadedThumbnailUrl);
+        } catch (cleanupError) {
+          console.error(
+            "Failed to delete uploaded thumbnail:",
+            cleanupError
+          );
+        }
+      }
+
+      return res.status(500).json({
         success: false,
-        message:
-          "Failed to upload gallery image.",
+        message: "Failed to upload gallery image.",
       });
+    } finally {
+      for (const filePath of [
+        tempInputPath,
+        optimizedPath,
+        thumbnailPath,
+      ].filter(Boolean)) {
+        try {
+          if (fs.existsSync(filePath)) {
+            fs.unlinkSync(filePath);
+          }
+        } catch (cleanupError) {
+          console.error(
+            "Temporary file cleanup error:",
+            cleanupError
+          );
+        }
+      }
     }
   }
 );
@@ -2068,52 +2299,104 @@ app.delete(
   authenticateAdmin,
   async (req, res) => {
     try {
-      const galleryId =
-        req.params.id;
+      const galleryId = Number(req.params.id);
 
-      const result =
-        await pool.query(
-          `
-          DELETE FROM gallery
-          WHERE id = $1
-          RETURNING *
-          `,
-          [galleryId]
-        );
-
-      if (
-        result.rows.length === 0
-      ) {
-        return res.status(404).json({
+      if (!Number.isInteger(galleryId) || galleryId <= 0) {
+        return res.status(400).json({
           success: false,
-          message:
-            "Gallery image not found.",
+          message: "Invalid gallery ID.",
         });
       }
 
-      const imageUrl =
-        result.rows[0]
-          .image_url;
-
-      await deleteFromSupabase(
-        imageUrl
+      const existing = await pool.query(
+        `
+          SELECT
+            id,
+            album_id,
+            image_url,
+            thumbnail_url
+          FROM gallery
+          WHERE id = $1
+          LIMIT 1
+        `,
+        [galleryId]
       );
 
-      res.json({
+      if (existing.rows.length === 0) {
+        return res.status(404).json({
+          success: false,
+          message: "Gallery image not found.",
+        });
+      }
+
+      const photo = existing.rows[0];
+
+      await pool.query(
+        `
+          DELETE FROM gallery
+          WHERE id = $1
+        `,
+        [galleryId]
+      );
+
+      if (photo.image_url) {
+        await deleteFromSupabase(photo.image_url);
+      }
+
+      if (photo.thumbnail_url) {
+        await deleteFromSupabase(photo.thumbnail_url);
+      }
+
+      const remaining = await pool.query(
+        `
+          SELECT
+            id,
+            thumbnail_url,
+            image_url
+          FROM gallery
+          WHERE album_id = $1
+          ORDER BY created_at DESC
+          LIMIT 1
+        `,
+        [photo.album_id]
+      );
+
+      if (remaining.rows.length > 0) {
+        const nextCover =
+          remaining.rows[0].thumbnail_url ||
+          remaining.rows[0].image_url;
+
+        await pool.query(
+          `
+            UPDATE gallery_albums
+            SET cover_image_url = $1
+            WHERE id = $2
+          `,
+          [
+            nextCover,
+            photo.album_id,
+          ]
+        );
+      } else {
+        await pool.query(
+          `
+            DELETE FROM gallery_albums
+            WHERE id = $1
+          `,
+          [photo.album_id]
+        );
+      }
+
+      return res.json({
         success: true,
-        message:
-          "Gallery image deleted successfully.",
+        message: "Gallery image deleted successfully.",
       });
     } catch (error) {
-      console.error(
-        "Gallery delete error:",
-        error.message
-      );
+      console.error("Gallery delete error:", error);
 
-      res.status(500).json({
+      return res.status(500).json({
         success: false,
-        message:
-          "Failed to delete gallery image.",
+        message: "Failed to delete gallery image.",
       });
     }
   }
@@ -2396,6 +2679,8 @@ app.listen(
     );
   }
 );
+
+
 
 
 
