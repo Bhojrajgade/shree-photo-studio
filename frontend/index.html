@@ -1335,7 +1335,140 @@
         font-size: 34px;
       }
     }
-  </style>
+  
+/* =====================================================
+   ALBUMS-FIRST GALLERY
+===================================================== */
+
+.gallery-album-card {
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gallery-album-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #171411;
+}
+
+.gallery-album-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-album-card:hover .gallery-album-image img {
+  transform: scale(1.05);
+}
+
+.gallery-album-count {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(15, 13, 11, 0.78);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.gallery-view-album {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.gallery-album-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 8px;
+}
+
+.gallery-album-header h3 {
+  margin: 0;
+}
+
+.gallery-album-header span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.gallery-back-button {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  white-space: nowrap;
+}
+
+.gallery-back-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(-2px);
+}
+
+.gallery-photo-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.gallery-photo-card {
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gallery-photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.gallery-photo-card:hover img {
+  transform: scale(1.04);
+}
+
+@media (max-width: 900px) {
+
+  .gallery-photo-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .gallery-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-album-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+</style>
 </head>
 
 <body>
@@ -2638,304 +2771,504 @@
        LOAD GALLERY
     ===================================================== */
 
-    async function loadGallery() {
+    
+async function loadGallery() {
 
-      const galleryGrid =
-        document.getElementById(
-          "galleryGrid"
-        );
+  const galleryGrid =
+    document.getElementById("galleryGrid");
 
-      try {
+  try {
 
-        const response =
-          await fetch(
-            `${API_BASE}/api/gallery`
-          );
+    galleryGrid.innerHTML = `
+      <div class="gallery-loading">
+        गॅलरी लोड होत आहे...
+      </div>
+    `;
 
-        if (!response.ok) {
+    const response =
+      await fetch(`${API_BASE}/api/gallery`);
 
-          throw new Error(
-            "Gallery API failed"
-          );
-
-        }
-
-        const data =
-          await response.json();
-
-        galleryData =
-          Array.isArray(data)
-            ? data
-            : (
-                Array.isArray(data.gallery)
-                  ? data.gallery
-                  : []
-              );
-
-        filteredGallery =
-          [...galleryData];
-
-        createGalleryFilters();
-        renderGallery();
-
-      } catch (error) {
-
-        console.error(
-          "Gallery error:",
-          error
-        );
-
-        galleryGrid.innerHTML = `
-          <div class="gallery-empty">
-            गॅलरी सध्या उपलब्ध नाही.
-          </div>
-        `;
-
-      }
-
+    if (!response.ok) {
+      throw new Error("Gallery API failed");
     }
 
+    const data =
+      await response.json();
 
-    /* =====================================================
-       FILTERS
-    ===================================================== */
+    galleryAlbums =
+      Array.isArray(data.albums)
+        ? data.albums
+        : [];
 
-    function createGalleryFilters() {
+    currentAlbum = null;
 
-      const filters =
-        document.getElementById(
-          "galleryFilters"
-        );
+    createGalleryFilters();
+    renderAlbums();
 
-      const categories =
-        new Set();
+  } catch (error) {
 
-      galleryData.forEach(item => {
+    console.error(
+      "Gallery error:",
+      error
+    );
 
-        const category =
-          item.category ||
-          item.category_name ||
-          item.type ||
-          "";
+    galleryGrid.innerHTML = `
+      <div class="gallery-empty">
+        गॅलरी सध्या उपलब्ध नाही.
+      </div>
+    `;
 
-        if (category) {
-          categories.add(category);
-        }
+  }
 
-      });
+}
 
-      const buttons = [
 
-        `
-          <button
-            class="filter-btn active"
-            data-filter="all"
-          >
-            सर्व
-          </button>
-        `
+/* =====================================================
+   GALLERY FILTERS
+===================================================== */
 
-      ];
+function createGalleryFilters() {
 
-      categories.forEach(category => {
+  const filters =
+    document.getElementById("galleryFilters");
 
-        buttons.push(`
+  const categories = [
+    ...new Set(
+      galleryAlbums
+        .map(album => album.category)
+        .filter(Boolean)
+    )
+  ];
 
-          <button
-            class="filter-btn"
-            data-filter="${escapeHtml(category)}"
-          >
-            ${escapeHtml(
-              getMarathiCategoryName(category)
-            )}
-          </button>
+  const buttons = [
+    `
+      <button
+        class="filter-btn active"
+        data-filter="all"
+      >
+        सर्व
+      </button>
+    `
+  ];
 
-        `);
+  categories.forEach(category => {
 
-      });
+    buttons.push(`
+      <button
+        class="filter-btn"
+        data-filter="${escapeHtml(category)}"
+      >
+        ${escapeHtml(
+          getMarathiCategoryName(category)
+        )}
+      </button>
+    `);
 
-      filters.innerHTML =
-        buttons.join("");
+  });
 
-      filters
-        .querySelectorAll(".filter-btn")
-        .forEach(button => {
+  filters.innerHTML =
+    buttons.join("");
 
-          button.addEventListener(
-            "click",
-            () => {
+  filters
+    .querySelectorAll(".filter-btn")
+    .forEach(button => {
 
-              filters
-                .querySelectorAll(".filter-btn")
-                .forEach(btn =>
-                  btn.classList.remove("active")
+      button.addEventListener(
+        "click",
+        () => {
+
+          filters
+            .querySelectorAll(".filter-btn")
+            .forEach(btn =>
+              btn.classList.remove("active")
+            );
+
+          button.classList.add("active");
+
+          const filter =
+            button.dataset.filter;
+
+          const albums =
+            filter === "all"
+              ? galleryAlbums
+              : galleryAlbums.filter(
+                  album =>
+                    String(
+                      album.category || ""
+                    ).toLowerCase() ===
+                    String(filter).toLowerCase()
                 );
 
-              button.classList.add("active");
+          currentAlbum = null;
 
-              const filter =
-                button.dataset.filter;
+          renderAlbums(albums);
 
-              if (filter === "all") {
+        }
+      );
 
-                filteredGallery =
-                  [...galleryData];
+    });
 
-              } else {
+}
 
-                filteredGallery =
-                  galleryData.filter(item => {
 
-                    const category =
-                      item.category ||
-                      item.category_name ||
-                      item.type ||
-                      "";
+/* =====================================================
+   RENDER ALBUMS
+===================================================== */
 
-                    return (
-                      String(category)
-                        .toLowerCase() ===
-                      String(filter)
-                        .toLowerCase()
-                    );
+function renderAlbums(
+  albums = galleryAlbums
+) {
 
-                  });
+  const galleryGrid =
+    document.getElementById("galleryGrid");
 
+  if (!albums.length) {
+
+    galleryGrid.innerHTML = `
+      <div class="gallery-empty">
+        या प्रकारातील अल्बम्स
+        सध्या उपलब्ध नाहीत.
+      </div>
+    `;
+
+    return;
+
+  }
+
+  galleryGrid.innerHTML =
+    albums
+      .map(album => {
+
+        const coverUrl =
+          album.cover_image_url || "";
+
+        const category =
+          album.category || "";
+
+        const photoCount =
+          Number(album.photo_count || 0);
+
+        return `
+          <article
+            class="gallery-item gallery-album-card"
+            data-album-id="${album.id}"
+          >
+
+            <div class="gallery-album-image">
+
+              ${
+                coverUrl
+                  ? `
+                    <img
+                      src="${escapeHtml(coverUrl)}"
+                      alt="${escapeHtml(
+                        album.name || "Album"
+                      )}"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  `
+                  : `
+                    <div class="gallery-empty">
+                      फोटो उपलब्ध नाही
+                    </div>
+                  `
               }
 
-              renderGallery();
+              <span class="gallery-album-count">
+                ${photoCount} फोटो
+              </span>
 
-            }
-          );
+            </div>
 
-        });
+            <div class="gallery-overlay">
 
-    }
+              <strong>
+                ${escapeHtml(
+                  album.name || "Album"
+                )}
+              </strong>
 
+              ${
+                category
+                  ? `
+                    <span>
+                      ${escapeHtml(
+                        getMarathiCategoryName(
+                          category
+                        )
+                      )}
+                    </span>
+                  `
+                  : ""
+              }
 
-    /* =====================================================
-       RENDER GALLERY
-    ===================================================== */
+              <span class="gallery-view-album">
+                View Album →
+              </span>
 
-    function renderGallery() {
+            </div>
 
-      const galleryGrid =
-        document.getElementById(
-          "galleryGrid"
-        );
-
-      if (!filteredGallery.length) {
-
-        galleryGrid.innerHTML = `
-          <div class="gallery-empty">
-            या प्रकारातील छायाचित्रे
-            सध्या उपलब्ध नाहीत.
-          </div>
+          </article>
         `;
 
-        return;
+      })
+      .join("");
 
-      }
+  galleryGrid
+    .querySelectorAll(".gallery-album-card")
+    .forEach(card => {
 
-      galleryGrid.innerHTML =
-        filteredGallery
-          .map((item, index) => {
+      card.addEventListener(
+        "click",
+        () => {
 
-            const imageUrl =
+          const albumId =
+            Number(
+              card.dataset.albumId
+            );
+
+          openAlbum(albumId);
+
+        }
+      );
+
+    });
+
+}
+
+
+/* =====================================================
+   OPEN ALBUM
+===================================================== */
+
+async function openAlbum(albumId) {
+
+  const galleryGrid =
+    document.getElementById("galleryGrid");
+
+  const album =
+    galleryAlbums.find(
+      item =>
+        Number(item.id) ===
+        Number(albumId)
+    );
+
+  if (!album) {
+    return;
+  }
+
+  currentAlbum = album;
+
+  galleryGrid.innerHTML = `
+    <div class="gallery-loading">
+      अल्बम लोड होत आहे...
+    </div>
+  `;
+
+  try {
+
+    const response =
+      await fetch(
+        `${API_BASE}/api/gallery/album/${albumId}`
+      );
+
+    if (!response.ok) {
+      throw new Error("Album API failed");
+    }
+
+    const data =
+      await response.json();
+
+    const photos =
+      Array.isArray(data.photos)
+        ? data.photos
+        : [];
+
+    renderAlbumPhotos(photos);
+
+  } catch (error) {
+
+    console.error(
+      "Album error:",
+      error
+    );
+
+    galleryGrid.innerHTML = `
+      <div class="gallery-empty">
+        अल्बम लोड होऊ शकला नाही.
+      </div>
+    `;
+
+  }
+
+}
+
+
+/* =====================================================
+   RENDER ALBUM PHOTOS
+===================================================== */
+
+function renderAlbumPhotos(photos) {
+
+  const galleryGrid =
+    document.getElementById("galleryGrid");
+
+  if (!photos.length) {
+
+    galleryGrid.innerHTML = `
+      <div class="gallery-empty">
+        या अल्बममध्ये अजून फोटो नाहीत.
+      </div>
+    `;
+
+    return;
+
+  }
+
+  galleryGrid.innerHTML = `
+
+    <div class="gallery-album-header">
+
+      <button
+        type="button"
+        class="gallery-back-button"
+        id="galleryBackButton"
+      >
+        ← Albums
+      </button>
+
+      <div>
+
+        <h3>
+          ${escapeHtml(
+            currentAlbum?.name || "Album"
+          )}
+        </h3>
+
+        <span>
+          ${photos.length} फोटो
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="gallery-photo-grid">
+
+      ${
+        photos
+          .map(item => {
+
+            const thumbnailUrl =
+              item.thumbnail_url ||
+              item.image_url ||
               getGalleryImageUrl(item);
 
-            if (!imageUrl) {
-              return "";
-            }
+            const originalUrl =
+              item.image_url ||
+              getGalleryImageUrl(item);
 
             const title =
               item.title ||
-              item.name ||
-              "खास क्षण";
-
-            const category =
-              item.category ||
-              item.category_name ||
-              "";
+              "गॅलरी फोटो";
 
             return `
-
               <article
-                class="gallery-item"
-                data-index="${index}"
+                class="gallery-photo-card"
               >
 
                 <img
-                  src="${escapeHtml(imageUrl)}"
+                  src="${escapeHtml(
+                    thumbnailUrl
+                  )}"
+                  data-full-image="${escapeHtml(
+                    originalUrl
+                  )}"
                   alt="${escapeHtml(title)}"
                   loading="lazy"
                   decoding="async"
                 />
 
-                <div class="gallery-overlay">
-
-                  <strong>
-                    ${escapeHtml(title)}
-                  </strong>
-
-                  ${
-                    category
-                      ? `
-                        <span>
-                          ${escapeHtml(
-                            getMarathiCategoryName(
-                              category
-                            )
-                          )}
-                        </span>
-                      `
-                      : ""
-                  }
-
-                </div>
-
               </article>
-
             `;
 
           })
-          .join("");
+          .join("")
+      }
 
-      galleryGrid
-        .querySelectorAll(".gallery-item")
-        .forEach(item => {
+    </div>
+  `;
 
-          item.addEventListener(
-            "click",
-            () => {
+  const backButton =
+    document.getElementById(
+      "galleryBackButton"
+    );
 
-              const index =
-                Number(
-                  item.dataset.index
-                );
+  if (backButton) {
 
-              const selected =
-                filteredGallery[index];
+    backButton.addEventListener(
+      "click",
+      () => {
 
-              openLightbox(
-                getGalleryImageUrl(
-                  selected
-                )
-              );
+        currentAlbum = null;
 
-            }
+        const activeFilter =
+          document.querySelector(
+            "#galleryFilters .filter-btn.active"
           );
 
-        });
+        const filter =
+          activeFilter?.dataset.filter ||
+          "all";
 
-    }
+        const albums =
+          filter === "all"
+            ? galleryAlbums
+            : galleryAlbums.filter(
+                album =>
+                  String(
+                    album.category || ""
+                  ).toLowerCase() ===
+                  String(filter).toLowerCase()
+              );
+
+        renderAlbums(albums);
+
+      }
+    );
+
+  }
+
+  galleryGrid
+    .querySelectorAll(
+      ".gallery-photo-card img"
+    )
+    .forEach(image => {
+
+      image.addEventListener(
+        "click",
+        () => {
+
+          const fullImage =
+            image.dataset.fullImage ||
+            image.src;
+
+          openLightbox(fullImage);
+
+        }
+      );
+
+    });
+
+}
 
 
-    /* =====================================================
-       LIGHTBOX
-    ===================================================== */
+/* =====================================================
+   LIGHTBOX
+===================================================== */
 
-    const lightbox =
+const lightbox =
       document.getElementById("lightbox");
 
     const lightboxImage =
@@ -3226,3 +3559,4 @@
 
 </body>
 </html>
+
