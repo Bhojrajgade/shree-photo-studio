@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -1001,6 +1001,137 @@
   }
 }
 
+
+
+/* Compact admin album photos */
+.gallery-photo-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.gallery-photo-card {
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gallery-photo-card img {
+  width: 100%;
+  height: 150px !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .gallery-photo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 800px) {
+  .gallery-photo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .gallery-photo-card img {
+    height: 130px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+\n
+/* Dashboard quick actions */
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.studio-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.status-item {
+  padding: 18px;
+  border: 1px solid rgba(120, 90, 40, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.status-item strong {
+  display: block;
+  font-size: 15px;
+}
+
+.status-item span {
+  display: block;
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .quick-actions-grid,
+  .studio-status-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.status-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-text {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.status-safe .status-dot {
+  background: #2e9b57;
+  box-shadow: 0 0 0 4px rgba(46, 155, 87, 0.12);
+}
+
+.status-safe .status-text {
+  color: #2e7d4f;
+}
+
+.status-warning .status-dot {
+  background: #d89b20;
+  box-shadow: 0 0 0 4px rgba(216, 155, 32, 0.12);
+}
+
+.status-warning .status-text {
+  color: #a87512;
+}
+
+.status-danger .status-dot {
+  background: #c94a4a;
+  box-shadow: 0 0 0 4px rgba(201, 74, 74, 0.12);
+}
+
+.status-danger .status-text {
+  color: #b33d3d;
+}
+
 </style>
 </head>
 
@@ -1152,7 +1283,7 @@
               class="stat-value"
               id="totalGallery"
             >
-              0
+              —
             </div>
 
           </div>
@@ -1168,7 +1299,7 @@
               class="stat-value"
               id="totalEnquiries"
             >
-              0
+              —
             </div>
 
           </div>
@@ -1184,7 +1315,7 @@
               class="stat-value"
               id="newEnquiries"
             >
-              0
+              —
             </div>
 
           </div>
@@ -1200,7 +1331,7 @@
               class="stat-value"
               id="completedEnquiries"
             >
-              0
+              —
             </div>
 
           </div>
@@ -1243,39 +1374,61 @@
 
 
         <div class="card">
-
           <div class="card-header">
-
             <div>
-
-              <h2>
-                Recent Gallery
-              </h2>
-
-              <p>
-                Latest uploaded photographs.
-              </p>
-
+              <h2>Quick Actions</h2>
+              <p>Manage the studio website from one place.</p>
             </div>
+          </div>
 
-            <button
-              class="btn btn-secondary"
-              id="viewGalleryBtn"
-            >
-              Manage Gallery
+          <div class="quick-actions-grid">
+            <button class="btn btn-secondary" type="button" onclick="document.querySelector('[data-section=gallery]').click()">
+              Upload &amp; Manage Photos
             </button>
 
-          </div>
+            <button class="btn btn-secondary" type="button" onclick="document.querySelector('[data-section=enquiries]').click()">
+              View Enquiries
+            </button>
 
-          <div
-            class="gallery-grid"
-            id="recentGallery"
-          >
-            <div class="loading">
-              Loading gallery...
+            <button class="btn btn-secondary" type="button" onclick="document.querySelector('[data-section=settings]').click()">
+              Website Settings
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Studio Status</h2>
+              <p>Quick overview of your admin panel.</p>
             </div>
           </div>
 
+          <div class="studio-status-grid">
+            <div class="status-item status-safe">
+              <div class="status-label">
+                <strong>Gallery</strong>
+                <span class="status-dot"></span>
+              </div>
+              <span class="status-text">Active</span>
+            </div>
+
+            <div class="status-item status-safe">
+              <div class="status-label">
+                <strong>Enquiries</strong>
+                <span class="status-dot"></span>
+              </div>
+              <span class="status-text">Receiving</span>
+            </div>
+
+            <div class="status-item status-safe">
+              <div class="status-label">
+                <strong>Admin</strong>
+                <span class="status-dot"></span>
+              </div>
+              <span class="status-text">Secure</span>
+            </div>
+          </div>
         </div>
 
       </section>
@@ -2389,20 +2542,251 @@
     }
 
 
+    let enquiriesData = [];
+
+
+    async function loadEnquiries() {
+
+      const container =
+        document.getElementById(
+          "enquiriesTable"
+        );
+
+      container.innerHTML =
+        `<div class="loading">
+           Loading enquiries...
+         </div>`;
+
+      try {
+
+        const data =
+          await apiFetch(
+            "/api/enquiries"
+          );
+
+        enquiriesData =
+          data.enquiries || [];
+
+        updateStats();
+
+        renderEnquiries(
+          container,
+          enquiriesData
+        );
+
+        renderRecentEnquiries();
+
+      } catch (error) {
+
+        console.error(
+          "Enquiries error:",
+          error
+        );
+
+        container.innerHTML =
+          `<div class="empty">
+             Unable to load enquiries.
+           </div>`;
+
+      }
+
+    }
+
+
+    function updateStats() {
+
+      document.getElementById(
+        "totalGallery"
+      ).textContent =
+        galleryAlbums.reduce(
+          (total, album) =>
+            total +
+            Number(
+              album.photo_count || 0
+            ),
+          0
+        );
+
+
+      document.getElementById(
+        "totalEnquiries"
+      ).textContent =
+        enquiriesData.length;
+
+
+      document.getElementById(
+        "newEnquiries"
+      ).textContent =
+        enquiriesData.filter(
+          item =>
+            item.status === "New"
+        ).length;
+
+
+      document.getElementById(
+        "completedEnquiries"
+      ).textContent =
+        enquiriesData.filter(
+          item =>
+            item.status === "Completed"
+        ).length;
+
+    }
+
+
+    function renderEnquiries(
+      container,
+      items
+    ) {
+
+      if (!items.length) {
+
+        container.innerHTML =
+          `<div class="empty">
+             <div class="empty-icon">✉</div>
+             <div>No enquiries found.</div>
+           </div>`;
+
+        return;
+
+      }
+
+
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            ${items.map(item => `
+              <tr>
+                <td>
+                  <strong>${item.name || "-"}</strong>
+                  ${item.email ? `<div class="muted">${item.email}</div>` : ""}
+                </td>
+
+                <td>${item.phone || "-"}</td>
+
+                <td>${item.service || "-"}</td>
+
+                <td>
+                  ${item.event_date || item.date || "-"}
+                </td>
+
+                <td>
+                  <span class="status ${String(item.status || "New").toLowerCase()}">
+                    ${item.status || "New"}
+                  </span>
+                </td>
+
+                <td>
+                  <button
+                    class="btn btn-secondary"
+                    onclick="viewEnquiry('${item.id}')"
+                  >
+                    View
+                  </button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+    }
+
+
+    function renderRecentEnquiries() {
+
+      const container =
+        document.getElementById(
+          "recentEnquiries"
+        );
+
+      const items =
+        enquiriesData.slice(
+          0,
+          5
+        );
+
+      if (!items.length) {
+
+        container.innerHTML =
+          `<div class="empty">
+             <div class="empty-icon">✉</div>
+             <div>No enquiries yet.</div>
+           </div>`;
+
+        return;
+
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${items.map(item => `
+                <tr>
+                  <td>${item.name || "-"}</td>
+                  <td>${item.service || "-"}</td>
+                  <td>${item.event_date || item.date || "-"}</td>
+                  <td>
+                    <span class="status ${String(item.status || "New").toLowerCase()}">
+                      ${item.status || "New"}
+                    </span>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+    }
+
+    async function loadGalleryCount() {
+      try {
+        const data = await apiFetch("/api/gallery/count");
+
+        const totalGallery =
+          document.getElementById("totalGallery");
+
+        if (totalGallery && data.success) {
+          totalGallery.textContent =
+            Number(data.count || 0).toLocaleString();
+        }
+      } catch (error) {
+        console.error("Gallery count error:", error);
+      }
+    }
+
     async function loadGallery() {
 
       try {
 
-        const response =
+        const data =
           await apiFetch(
             "/api/gallery"
           );
 
-        const data =
-          await response.json();
-
         if (
-          !response.ok ||
           !data.success
         ) {
           throw new Error(
@@ -2417,6 +2801,8 @@
           )
             ? data.albums
             : [];
+
+        updateStats();
 
         const select =
           document.getElementById(
@@ -2687,7 +3073,7 @@
 
       try {
 
-        const response =
+        const data =
           await apiFetch(
             "/api/gallery/album/" +
             encodeURIComponent(
@@ -2695,11 +3081,7 @@
             )
           );
 
-        const data =
-          await response.json();
-
         if (
-          !response.ok ||
           !data.success
         ) {
           throw new Error(
@@ -3422,7 +3804,7 @@
 
       try {
 
-        const response =
+        const data =
           await apiFetch(
             "/api/admin/gallery/" +
             encodeURIComponent(id),
@@ -3431,11 +3813,7 @@
             }
           );
 
-        const data =
-          await response.json();
-
         if (
-          !response.ok ||
           !data.success
         ) {
           throw new Error(
@@ -3536,153 +3914,91 @@
         "change",
         event => {
 
-          const files =
-            Array.from(
-              event.target.files ||
-              []
-            );
+          const files = Array.from(
+            event.target.files || []
+          );
 
           if (!files.length) {
             return;
           }
 
-          const remaining =
-            GALLERY_MAX_FILES -
-            galleryUploadItems.length;
-
-          if (
-            files.length >
-            remaining
-          ) {
+          if (files.length > GALLERY_MAX_FILES) {
 
             showToast(
               "Maximum 50 photos allowed per batch.",
               "error"
             );
+
+            galleryImageInput.value = "";
+            return;
           }
 
-          const selected =
-            files.slice(
-              0,
-              Math.max(
-                0,
-                remaining
-              )
-            );
+          files.forEach(file => {
 
-          selected.forEach(
-            file => {
+            if (
+              ![
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+              ].includes(file.type)
+            ) {
 
-              if (
-                ![
-                  "image/jpeg",
-                  "image/png",
-                  "image/webp"
-                ].includes(
-                  file.type
-                )
-              ) {
-
-                showToast(
-                  file.name +
-                  " is not a supported image.",
-                  "error"
-                );
-
-                return;
-              }
-
-              if (
-                file.size >
-                GALLERY_MAX_SIZE
-              ) {
-
-                showToast(
-                  file.name +
-                  " exceeds 20MB.",
-                  "error"
-                );
-
-                return;
-              }
-
-              galleryUploadItems.push({
-                id:
-                  crypto.randomUUID(),
-
-                file,
-
-                title:
-                  galleryGetTitle(
-                    file
-                  ),
-
-                previewUrl:
-                  URL.createObjectURL(
-                    file
-                  ),
-
-                progress: 0,
-
-                progressBytes: 0,
-
-                status:
-                  "pending"
-              });
-            }
-          );
-
-          event.target.value =
-            "";
-
-          galleryRenderPreviews();
-          galleryUpdateSummary();
-        }
-      );
-    }
-
-
-    if (galleryForm) {
-
-      galleryForm.addEventListener(
-        "submit",
-        async event => {
-
-          event.preventDefault();
-
-          await galleryUploadSelected();
-        }
-      );
-    }
-
-
-    if (galleryClearBtn) {
-
-      galleryClearBtn.addEventListener(
-        "click",
-        () => {
-
-          galleryUploadItems.forEach(
-            item => {
-
-              URL.revokeObjectURL(
-                item.previewUrl
+              showToast(
+                file.name +
+                " is not a supported image.",
+                "error"
               );
+
+              return;
             }
-          );
 
-          galleryUploadItems = [];
+            if (file.size > GALLERY_MAX_SIZE) {
 
-          if (galleryImageInput) {
-            galleryImageInput.value =
-              "";
-          }
+              showToast(
+                file.name +
+                " exceeds 20MB.",
+                "error"
+              );
+
+              return;
+            }
+
+            galleryUploadItems.push({
+
+              id:
+                crypto.randomUUID(),
+
+              file,
+
+              title:
+                galleryGetTitle(file),
+
+              previewUrl:
+                URL.createObjectURL(file),
+
+              status:
+                "pending",
+
+              progress:
+                0,
+
+              error:
+                ""
+
+            });
+
+          });
 
           galleryRenderPreviews();
           galleryUpdateSummary();
+
+          galleryImageInput.value = "";
+
         }
       );
+
     }
+
 
 
     if (refreshGalleryBtn) {
@@ -3701,16 +4017,14 @@
 
 
     async function initialize() {
+  await loadAdmin();
 
-      await loadAdmin();
-
-      await loadCategories();
-
-      await loadGallery();
-
-      await loadEnquiries();
-
-    }
+  await Promise.all([
+    loadCategories(),
+    loadEnquiries(),
+    loadGalleryCount()
+  ]);
+}
 
 
 
@@ -3830,3 +4144,12 @@ initialize();
 </body>
 
 </html>
+
+
+
+
+
+
+
+
+
