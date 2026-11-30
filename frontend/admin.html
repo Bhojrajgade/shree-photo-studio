@@ -715,7 +715,293 @@
         font-size: 27px;
       }
     }
-  </style>
+  
+
+/* =====================================================
+   GALLERY ADMIN UPGRADE
+===================================================== */
+
+.gallery-upload-summary {
+  grid-column: 1 / -1;
+  display: none;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fffaf1;
+}
+
+.gallery-upload-summary.active {
+  display: block;
+}
+
+.gallery-upload-summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+
+.gallery-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e9e2d8;
+}
+
+.gallery-progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold);
+  transition: width 0.15s ease;
+}
+
+.gallery-preview-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gallery-upload-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.gallery-upload-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eee;
+}
+
+.gallery-upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-upload-remove {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 18, 16, 0.78);
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.gallery-upload-info {
+  padding: 9px;
+}
+
+.gallery-upload-name {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gallery-upload-size {
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.gallery-upload-status {
+  margin-top: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gallery-upload-progress {
+  height: 5px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8e2d9;
+}
+
+.gallery-upload-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.12s ease;
+}
+
+.gallery-upload-item.done .gallery-upload-status {
+  color: #247a3b;
+}
+
+.gallery-upload-item.error .gallery-upload-status {
+  color: #b42318;
+}
+
+.gallery-upload-retry {
+  margin-top: 7px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: white;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.gallery-admin-album {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 7px 20px rgba(40,30,15,0.05);
+}
+
+.gallery-admin-album-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  background: #eee;
+}
+
+.gallery-admin-album-content {
+  padding: 13px;
+}
+
+.gallery-admin-album-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gallery-admin-album-meta {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gallery-admin-album-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gallery-admin-album-actions button {
+  flex: 1;
+}
+
+.gallery-admin-photo-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gallery-admin-photo {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.gallery-admin-photo img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  background: #eee;
+}
+
+.gallery-admin-photo-content {
+  padding: 12px;
+}
+
+.gallery-admin-photo-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gallery-admin-photo-meta {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.gallery-admin-photo-delete {
+  width: 100%;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px;
+  background: #fff0ee;
+  color: #b42318;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.gallery-album-back {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.gallery-album-back button {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.gallery-album-back strong {
+  font-size: 17px;
+}
+
+@media (max-width: 1100px) {
+  .gallery-preview-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gallery-admin-photo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .gallery-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery-admin-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-admin-photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
 </head>
 
 <body>
@@ -999,153 +1285,188 @@
            GALLERY
       ========================== -->
 
-      <section
-        class="section"
-        id="gallery"
+      
+<section
+  class="section"
+  id="gallery"
+>
+
+  <div class="card">
+
+    <div class="card-header">
+      <div>
+        <h2>Upload Gallery Photos</h2>
+        <p>
+          Upload up to 50 photographs at once. Maximum 20MB per photo.
+        </p>
+      </div>
+    </div>
+
+    <form
+      class="upload-form"
+      id="galleryForm"
+    >
+
+      <div class="field">
+        <label for="galleryAlbum">
+          Album
+        </label>
+
+        <select id="galleryAlbum">
+          <option value="">
+            Select existing album
+          </option>
+
+          <option value="__new__">
+            + Create New Album
+          </option>
+        </select>
+      </div>
+
+      <div
+        class="field"
+        id="newAlbumField"
+        style="display:none;"
+      >
+        <label for="galleryNewAlbum">
+          New Album Name
+        </label>
+
+        <input
+          type="text"
+          id="galleryNewAlbum"
+          placeholder="Example: Rahul & Priya Wedding"
+          maxlength="120"
+        />
+      </div>
+
+      <div class="field">
+        <label for="galleryCategory">
+          Category
+        </label>
+
+        <select
+          id="galleryCategory"
+          required
+        >
+          <option value="">
+            Select category
+          </option>
+        </select>
+      </div>
+
+      <div class="field full">
+
+        <label for="galleryImage">
+          Photographs
+        </label>
+
+        <input
+          type="file"
+          id="galleryImage"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          required
+        />
+
+        <div class="file-info">
+          Maximum 50 photos • Maximum 20MB per photo • JPG, PNG or WEBP
+        </div>
+
+      </div>
+
+      <div
+        class="gallery-upload-summary"
+        id="galleryUploadSummary"
       >
 
-        <div class="card">
+        <div class="gallery-upload-summary-top">
 
-          <div class="card-header">
+          <strong id="gallerySelectedCount">
+            0 photos selected
+          </strong>
 
-            <div>
-
-              <h2>
-                Upload Gallery Photo
-              </h2>
-
-              <p>
-                Add a new photograph to the website gallery.
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <form
-            class="upload-form"
-            id="galleryForm"
-          >
-
-            <div class="field">
-
-              <label for="galleryTitle">
-                Photo Title
-              </label>
-
-              <input
-                type="text"
-                id="galleryTitle"
-                placeholder="Example: Wedding Moments"
-                required
-              />
-
-            </div>
-
-
-            <div class="field">
-
-              <label for="galleryCategory">
-                Category
-              </label>
-
-              <select
-                id="galleryCategory"
-                required
-              >
-
-                <option value="">
-                  Select category
-                </option>
-
-              </select>
-
-            </div>
-
-
-            <div class="field full">
-
-              <label for="galleryImage">
-                Photograph
-              </label>
-
-              <input
-                type="file"
-                id="galleryImage"
-                accept="image/jpeg,image/png,image/webp"
-                required
-              />
-
-              <div class="file-info">
-                JPG, PNG or WEBP
-              </div>
-
-            </div>
-
-
-            <div class="upload-actions">
-
-              <button
-                type="submit"
-                class="btn btn-primary"
-                id="uploadBtn"
-              >
-                Upload Photo
-              </button>
-
-              <button
-                type="reset"
-                class="btn btn-secondary"
-              >
-                Clear
-              </button>
-
-            </div>
-
-          </form>
+          <span id="galleryOverallProgressText">
+            0%
+          </span>
 
         </div>
 
-
-        <div class="card">
-
-          <div class="card-header">
-
-            <div>
-
-              <h2>
-                Gallery
-              </h2>
-
-              <p>
-                Manage all photographs currently displayed on the website.
-              </p>
-
-            </div>
-
-            <button
-              class="btn btn-secondary"
-              id="refreshGalleryBtn"
-            >
-              Refresh
-            </button>
-
-          </div>
-
+        <div class="gallery-progress">
 
           <div
-            class="gallery-grid"
-            id="galleryGrid"
-          >
-            <div class="loading">
-              Loading gallery...
-            </div>
-          </div>
+            class="gallery-progress-bar"
+            id="galleryOverallProgress"
+          ></div>
 
         </div>
 
-      </section>
+      </div>
+
+      <div
+        class="gallery-preview-grid"
+        id="galleryPreviewGrid"
+      ></div>
+
+      <div class="upload-actions">
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          id="uploadBtn"
+        >
+          Upload Photos
+        </button>
+
+        <button
+          type="reset"
+          class="btn btn-secondary"
+          id="galleryClearBtn"
+        >
+          Clear
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+
+  <div class="card">
+
+    <div class="card-header">
+
+      <div>
+        <h2>Gallery Albums</h2>
+
+        <p>
+          Manage albums and photographs currently displayed on the website.
+        </p>
+      </div>
+
+      <button
+        class="btn btn-secondary"
+        id="refreshGalleryBtn"
+      >
+        Refresh
+      </button>
+
+    </div>
+
+    <div
+      class="gallery-grid"
+      id="galleryGrid"
+    >
+      <div class="loading">
+        Loading gallery...
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
 
 
       <!-- =========================
@@ -1775,343 +2096,1316 @@
     }
 
 
-    async function loadGallery() {
-
-      const containers = [
-        document.getElementById(
-          "galleryGrid"
-        ),
-        document.getElementById(
-          "recentGallery"
-        )
-      ];
+    
 
 
-      containers.forEach(
-        container => {
-
-          if (container) {
-
-            container.innerHTML =
-              `<div class="loading">Loading gallery...</div>`;
-
-          }
-
-        }
-      );
-
-
-      try {
-
-        const response =
-          await fetch(
-            `${API_BASE}/api/gallery`
-          );
-
-        const data =
-          await response.json();
-
-
-        if (
-          !response.ok ||
-          !data.success
-        ) {
-
-          throw new Error(
-            data.message ||
-            "Failed to load gallery."
-          );
-
-        }
-
-
-        galleryData =
-          data.gallery || [];
-
-
-        document.getElementById(
-          "totalGallery"
-        ).textContent =
-          galleryData.length;
-
-
-        renderGallery(
-          document.getElementById(
-            "galleryGrid"
-          ),
-          galleryData
-        );
-
-
-        renderGallery(
-          document.getElementById(
-            "recentGallery"
-          ),
-          galleryData.slice(
-            0,
-            4
-          )
-        );
-
-
-      } catch (error) {
-
-        console.error(
-          "Gallery error:",
-          error
-        );
-
-
-        document.getElementById(
-          "galleryGrid"
-        ).innerHTML =
-          `<div class="empty">
-             Unable to load gallery.
-           </div>`;
-
-
-        document.getElementById(
-          "recentGallery"
-        ).innerHTML =
-          `<div class="empty">
-             Unable to load gallery.
-           </div>`;
-
-      }
-
-    }
-
-
-    function renderGallery(
-      container,
-      items
-    ) {
-
-      if (!container) {
-        return;
-      }
-
-
-      if (!items.length) {
-
-        container.innerHTML =
-          `<div class="empty">
-             <div class="empty-icon">▣</div>
-             <div>No gallery photos yet.</div>
-           </div>`;
-
-        return;
-
-      }
-
-
-      container.innerHTML =
-        items.map(
-          item => {
-
-            const image =
-              resolveImageUrl(
-                item.image_url
-              );
-
-
-            const date =
-              item.created_at
-                ? new Date(
-                    item.created_at
-                  ).toLocaleDateString(
-                    "en-IN"
-                  )
-                : "";
-
-
-            return `
-              <article class="gallery-card">
-
-                <img
-                  class="gallery-image"
-                  src="${escapeHtml(image)}"
-                  alt="${escapeHtml(item.title)}"
-                  loading="lazy"
-                />
-
-                <div class="gallery-content">
-
-                  <div class="gallery-title">
-                    ${escapeHtml(item.title)}
-                  </div>
-
-                  <div class="gallery-category">
-                    ${escapeHtml(item.category)}
-                  </div>
-
-                  ${
-                    date
-                      ? `
-                        <div class="gallery-date">
-                          ${date}
-                        </div>
-                      `
-                      : ""
-                  }
-
-                  <div class="gallery-actions">
-
-                    <button
-                      class="btn btn-danger"
-                      onclick="deleteGallery(${Number(item.id)})"
-                    >
-                      Delete Photo
-                    </button>
-
-                  </div>
-
-                </div>
-
-              </article>
-            `;
-
-          }
-        ).join("");
-
-    }
+    
 
 
     /* =========================
        GALLERY UPLOAD
     ========================== */
 
-    const galleryForm =
-      document.getElementById(
-        "galleryForm"
+    
+
+    let galleryAlbums = [];
+    let galleryActiveAlbum = null;
+    let galleryUploadItems = [];
+
+    const GALLERY_MAX_FILES = 50;
+    const GALLERY_MAX_SIZE =
+      20 * 1024 * 1024;
+
+    const GALLERY_CONCURRENCY = 5;
+
+
+    function galleryGetTitle(file) {
+
+      return file.name
+        .replace(/\.[^/.]+$/, "")
+        .replace(/[_-]+/g, " ")
+        .trim() ||
+        "Gallery Photograph";
+
+    }
+
+
+    function galleryFormatBytes(bytes) {
+
+      if (!bytes) {
+        return "0 B";
+      }
+
+      const units = [
+        "B",
+        "KB",
+        "MB",
+        "GB"
+      ];
+
+      let value = bytes;
+      let index = 0;
+
+      while (
+        value >= 1024 &&
+        index < units.length - 1
+      ) {
+        value /= 1024;
+        index++;
+      }
+
+      return (
+        value.toFixed(
+          index === 0 ? 0 : 1
+        ) +
+        " " +
+        units[index]
       );
-
-    const uploadBtn =
-      document.getElementById(
-        "uploadBtn"
-      );
+    }
 
 
-    galleryForm.addEventListener(
-      "submit",
-      async event => {
+    function galleryUpdateSummary() {
 
-        event.preventDefault();
+      const summary =
+        document.getElementById(
+          "galleryUploadSummary"
+        );
 
+      const countEl =
+        document.getElementById(
+          "gallerySelectedCount"
+        );
 
-        const title =
-          document.getElementById(
-            "galleryTitle"
-          ).value.trim();
+      const progressEl =
+        document.getElementById(
+          "galleryOverallProgress"
+        );
 
+      const progressText =
+        document.getElementById(
+          "galleryOverallProgressText"
+        );
 
-        const category =
-          document.getElementById(
-            "galleryCategory"
-          ).value;
+      const total =
+        galleryUploadItems.length;
 
+      const completed =
+        galleryUploadItems.filter(
+          item =>
+            item.status === "success"
+        ).length;
 
-        const image =
-          document.getElementById(
-            "galleryImage"
-          ).files[0];
+      const failed =
+        galleryUploadItems.filter(
+          item =>
+            item.status === "failed"
+        ).length;
 
+      const percent =
+        total
+          ? Math.round(
+              galleryUploadItems.reduce(
+                (sum, item) =>
+                  sum +
+                  (item.progress || 0),
+                0
+              ) / total
+            )
+          : 0;
+
+      if (summary) {
+        summary.classList.toggle(
+          "active",
+          total > 0
+        );
+      }
+
+      if (countEl) {
+        countEl.textContent =
+          total +
+          " photo" +
+          (total === 1 ? "" : "s") +
+          " selected";
+      }
+
+      if (progressEl) {
+        progressEl.style.width =
+          percent + "%";
+      }
+
+      if (progressText) {
+        progressText.textContent =
+          percent + "%";
 
         if (
-          !title ||
-          !category ||
-          !image
+          completed ||
+          failed
+        ) {
+          progressText.textContent =
+            percent +
+            "% - " +
+            completed +
+            " uploaded" +
+            (
+              failed
+                ? ", " +
+                  failed +
+                  " failed"
+                : ""
+            );
+        }
+      }
+    }
+
+
+    function galleryRenderPreviews() {
+
+      const grid =
+        document.getElementById(
+          "galleryPreviewGrid"
+        );
+
+      if (!grid) {
+        return;
+      }
+
+      grid.innerHTML = "";
+
+      galleryUploadItems.forEach(
+        item => {
+
+          const card =
+            document.createElement(
+              "div"
+            );
+
+          card.className =
+            "gallery-upload-item";
+
+          const preview =
+            document.createElement(
+              "div"
+            );
+
+          preview.className =
+            "gallery-upload-preview";
+
+          const image =
+            document.createElement(
+              "img"
+            );
+
+          image.src =
+            item.previewUrl;
+
+          image.alt =
+            item.title;
+
+          preview.appendChild(
+            image
+          );
+
+          const info =
+            document.createElement(
+              "div"
+            );
+
+          info.className =
+            "gallery-upload-info";
+
+          const name =
+            document.createElement(
+              "strong"
+            );
+
+          name.textContent =
+            item.title;
+
+          const status =
+            document.createElement(
+              "span"
+            );
+
+          status.textContent =
+            item.status === "success"
+              ? "Uploaded"
+              : item.status === "failed"
+                ? "Failed"
+                : item.status === "uploading"
+                  ? "Uploading " +
+                    item.progress +
+                    "%"
+                  : "Ready";
+
+          info.appendChild(
+            name
+          );
+
+          info.appendChild(
+            status
+          );
+
+          const progress =
+            document.createElement(
+              "div"
+            );
+
+          progress.className =
+            "gallery-upload-progress";
+
+          const bar =
+            document.createElement(
+              "div"
+            );
+
+          bar.className =
+            "gallery-upload-progress-bar";
+
+          bar.style.width =
+            (item.progress || 0) +
+            "%";
+
+          progress.appendChild(
+            bar
+          );
+
+          card.appendChild(
+            preview
+          );
+
+          card.appendChild(
+            info
+          );
+
+          card.appendChild(
+            progress
+          );
+
+          grid.appendChild(
+            card
+          );
+        }
+      );
+    }
+
+
+    async function loadGallery() {
+
+      try {
+
+        const response =
+          await apiFetch(
+            "/api/gallery"
+          );
+
+        const data =
+          await response.json();
+
+        if (
+          !response.ok ||
+          !data.success
+        ) {
+          throw new Error(
+            data.message ||
+            "Unable to load gallery."
+          );
+        }
+
+        galleryAlbums =
+          Array.isArray(
+            data.albums
+          )
+            ? data.albums
+            : [];
+
+        const select =
+          document.getElementById(
+            "galleryAlbum"
+          );
+
+        if (select) {
+
+          const currentValue =
+            select.value;
+
+          select.innerHTML =
+            '<option value="">Select existing album</option>' +
+            '<option value="__new__">+ Create New Album</option>';
+
+          galleryAlbums.forEach(
+            album => {
+
+              const option =
+                document.createElement(
+                  "option"
+                );
+
+              option.value =
+                String(album.id);
+
+              option.textContent =
+                album.name +
+                " (" +
+                (
+                  album.photo_count ||
+                  0
+                ) +
+                ")";
+
+              select.appendChild(
+                option
+              );
+            }
+          );
+
+          if (
+            currentValue &&
+            Array.from(
+              select.options
+            ).some(
+              option =>
+                option.value ===
+                currentValue
+            )
+          ) {
+            select.value =
+              currentValue;
+          }
+        }
+
+        if (
+          galleryActiveAlbum
         ) {
 
+          await openAdminGalleryAlbum(
+            galleryActiveAlbum.album.id
+          );
+
+        } else {
+
+          renderGallery();
+
+        }
+
+      } catch (error) {
+
+        console.error(
+          "Gallery load error:",
+          error
+        );
+
+        showToast(
+          error.message ||
+          "Unable to load gallery.",
+          "error"
+        );
+      }
+    }
+
+
+    function renderGallery() {
+
+      const grid =
+        document.getElementById(
+          "galleryGrid"
+        );
+
+      if (!grid) {
+        return;
+      }
+
+      grid.innerHTML = "";
+
+      if (!galleryAlbums.length) {
+
+        const empty =
+          document.createElement(
+            "div"
+          );
+
+        empty.className =
+          "empty-state";
+
+        empty.textContent =
+          "No albums found.";
+
+        grid.appendChild(
+          empty
+        );
+
+        return;
+      }
+
+      galleryAlbums.forEach(
+        album => {
+
+          const card =
+            document.createElement(
+              "div"
+            );
+
+          card.className =
+            "gallery-admin-album";
+
+          const imageWrap =
+            document.createElement(
+              "div"
+            );
+
+          imageWrap.className =
+            "gallery-admin-album-image";
+
+          const image =
+            document.createElement(
+              "img"
+            );
+
+          image.src =
+            album.cover_image_url ||
+            "";
+
+          image.alt =
+            album.name ||
+            "Album";
+
+          image.loading =
+            "lazy";
+
+          image.decoding =
+            "async";
+
+          imageWrap.appendChild(
+            image
+          );
+
+          const content =
+            document.createElement(
+              "div"
+            );
+
+          content.className =
+            "gallery-admin-album-content";
+
+          const title =
+            document.createElement(
+              "div"
+            );
+
+          title.className =
+            "gallery-admin-album-title";
+
+          title.textContent =
+            album.name ||
+            "Album";
+
+          const meta =
+            document.createElement(
+              "div"
+            );
+
+          meta.className =
+            "gallery-admin-album-meta";
+
+          meta.textContent =
+            (
+              album.category ||
+              ""
+            ) +
+            " - " +
+            (
+              album.photo_count ||
+              0
+            ) +
+            " photos";
+
+          const actions =
+            document.createElement(
+              "div"
+            );
+
+          actions.className =
+            "gallery-admin-album-actions";
+
+          const openButton =
+            document.createElement(
+              "button"
+            );
+
+          openButton.type =
+            "button";
+
+          openButton.className =
+            "btn";
+
+          openButton.textContent =
+            "Open Album";
+
+          openButton.addEventListener(
+            "click",
+            () => {
+              openAdminGalleryAlbum(
+                album.id
+              );
+            }
+          );
+
+          actions.appendChild(
+            openButton
+          );
+
+          content.appendChild(
+            title
+          );
+
+          content.appendChild(
+            meta
+          );
+
+          content.appendChild(
+            actions
+          );
+
+          card.appendChild(
+            imageWrap
+          );
+
+          card.appendChild(
+            content
+          );
+
+          grid.appendChild(
+            card
+          );
+        }
+      );
+    }
+
+
+    async function openAdminGalleryAlbum(
+      albumId
+    ) {
+
+      try {
+
+        const response =
+          await apiFetch(
+            "/api/gallery/album/" +
+            encodeURIComponent(
+              albumId
+            )
+          );
+
+        const data =
+          await response.json();
+
+        if (
+          !response.ok ||
+          !data.success
+        ) {
+          throw new Error(
+            data.message ||
+            "Unable to open album."
+          );
+        }
+
+        galleryActiveAlbum =
+          data;
+
+        renderAdminGalleryAlbum(
+          data
+        );
+
+      } catch (error) {
+
+        console.error(
+          "Open album error:",
+          error
+        );
+
+        showToast(
+          error.message ||
+          "Unable to open album.",
+          "error"
+        );
+      }
+    }
+
+
+    function renderAdminGalleryAlbum(
+      data
+    ) {
+
+      const grid =
+        document.getElementById(
+          "galleryGrid"
+        );
+
+      if (!grid) {
+        return;
+      }
+
+      const album =
+        data.album || {};
+
+      const photos =
+        Array.isArray(data.photos)
+          ? data.photos
+          : [];
+
+      grid.innerHTML = "";
+
+      const header =
+        document.createElement(
+          "div"
+        );
+
+      header.className =
+        "gallery-album-header";
+
+      const backButton =
+        document.createElement(
+          "button"
+        );
+
+      backButton.type =
+        "button";
+
+      backButton.className =
+        "gallery-back-button";
+
+      backButton.textContent =
+        "Back to Albums";
+
+      backButton.addEventListener(
+        "click",
+        () => {
+          galleryActiveAlbum = null;
+          renderGallery();
+        }
+      );
+
+      const heading =
+        document.createElement(
+          "div"
+        );
+
+      const title =
+        document.createElement(
+          "h3"
+        );
+
+      title.textContent =
+        album.name ||
+        "Album";
+
+      const subtitle =
+        document.createElement(
+          "span"
+        );
+
+      subtitle.textContent =
+        (
+          album.category ||
+          ""
+        ) +
+        " - " +
+        photos.length +
+        " photos";
+
+      heading.appendChild(
+        title
+      );
+
+      heading.appendChild(
+        subtitle
+      );
+
+      header.appendChild(
+        backButton
+      );
+
+      header.appendChild(
+        heading
+      );
+
+      grid.appendChild(
+        header
+      );
+
+      if (!photos.length) {
+
+        const empty =
+          document.createElement(
+            "div"
+          );
+
+        empty.className =
+          "empty-state";
+
+        empty.textContent =
+          "No photos in this album.";
+
+        grid.appendChild(
+          empty
+        );
+
+        return;
+      }
+
+      const photoGrid =
+        document.createElement(
+          "div"
+        );
+
+      photoGrid.className =
+        "gallery-photo-grid";
+
+      photos.forEach(
+        photo => {
+
+          const card =
+            document.createElement(
+              "div"
+            );
+
+          card.className =
+            "gallery-photo-card";
+
+          const image =
+            document.createElement(
+              "img"
+            );
+
+          image.src =
+            photo.thumbnail_url ||
+            photo.image_url ||
+            "";
+
+          image.alt =
+            photo.title ||
+            "Gallery photograph";
+
+          image.loading =
+            "lazy";
+
+          image.decoding =
+            "async";
+
+          const content =
+            document.createElement(
+              "div"
+            );
+
+          content.className =
+            "gallery-admin-album-content";
+
+          const title =
+            document.createElement(
+              "div"
+            );
+
+          title.className =
+            "gallery-admin-album-title";
+
+          title.textContent =
+            photo.title ||
+            "Gallery Photograph";
+
+          const actions =
+            document.createElement(
+              "div"
+            );
+
+          actions.className =
+            "gallery-admin-album-actions";
+
+          const deleteButton =
+            document.createElement(
+              "button"
+            );
+
+          deleteButton.type =
+            "button";
+
+          deleteButton.className =
+            "btn btn-danger";
+
+          deleteButton.textContent =
+            "Delete Photo";
+
+          deleteButton.addEventListener(
+            "click",
+            () => {
+              deleteGallery(
+                photo.id
+              );
+            }
+          );
+
+          actions.appendChild(
+            deleteButton
+          );
+
+          content.appendChild(
+            title
+          );
+
+          content.appendChild(
+            actions
+          );
+
+          card.appendChild(
+            image
+          );
+
+          card.appendChild(
+            content
+          );
+
+          photoGrid.appendChild(
+            card
+          );
+        }
+      );
+
+      grid.appendChild(
+        photoGrid
+      );
+    }
+
+
+    function galleryUploadFile(
+      item
+    ) {
+
+      return new Promise(
+        resolve => {
+
+          const formData =
+            new FormData();
+
+          const albumSelect =
+            document.getElementById(
+              "galleryAlbum"
+            );
+
+          const categorySelect =
+            document.getElementById(
+              "galleryCategory"
+            );
+
+          const newAlbumInput =
+            document.getElementById(
+              "galleryNewAlbum"
+            );
+
+          const albumValue =
+            albumSelect
+              ? albumSelect.value
+              : "";
+
+          let albumName = "";
+
+          if (
+            albumValue ===
+            "__new__"
+          ) {
+
+            albumName =
+              newAlbumInput
+                ? newAlbumInput.value.trim()
+                : "";
+
+          } else {
+
+            const selectedAlbum =
+              galleryAlbums.find(
+                album =>
+                  String(album.id) ===
+                  String(albumValue)
+              );
+
+            albumName =
+              selectedAlbum
+                ? selectedAlbum.name
+                : "";
+          }
+
+          formData.append(
+            "albumName",
+            albumName
+          );
+
+          formData.append(
+            "category",
+            categorySelect
+              ? categorySelect.value
+              : ""
+          );
+
+          formData.append(
+            "title",
+            item.title
+          );
+
+          formData.append(
+            "image",
+            item.file
+          );
+
+          const xhr =
+            new XMLHttpRequest();
+
+          xhr.open(
+            "POST",
+            API_BASE +
+            "/api/admin/gallery"
+          );
+
+          xhr.setRequestHeader(
+            "Authorization",
+            "Bearer " +
+            token
+          );
+
+          xhr.timeout =
+            180000;
+
+          xhr.upload.onprogress =
+            event => {
+
+              if (
+                event.lengthComputable
+              ) {
+
+                item.progressBytes =
+                  event.loaded;
+
+                item.progress =
+                  Math.round(
+                    (
+                      event.loaded /
+                      event.total
+                    ) * 100
+                  );
+
+                galleryRenderPreviews();
+                galleryUpdateSummary();
+              }
+            };
+
+          xhr.onload = () => {
+
+            let data = {};
+
+            try {
+
+              data =
+                JSON.parse(
+                  xhr.responseText ||
+                  "{}"
+                );
+
+            } catch (_) {
+
+              data = {};
+            }
+
+            if (
+              xhr.status === 200 ||
+              xhr.status === 201
+            ) {
+
+              item.status =
+                "success";
+
+              item.progress =
+                100;
+
+              item.progressBytes =
+                item.file.size;
+
+              resolve({
+                success: true
+              });
+
+              return;
+            }
+
+            if (
+              xhr.status === 401 ||
+              xhr.status === 403
+            ) {
+
+              window.location.href =
+                "admin-login.html";
+
+              resolve({
+                success: false,
+                auth: true
+              });
+
+              return;
+            }
+
+            item.status =
+              "failed";
+
+            resolve({
+              success: false,
+              message:
+                data.message ||
+                "Upload failed."
+            });
+          };
+
+          xhr.onerror = () => {
+
+            item.status =
+              "failed";
+
+            resolve({
+              success: false,
+              message:
+                "Network error."
+            });
+          };
+
+          xhr.ontimeout = () => {
+
+            item.status =
+              "failed";
+
+            resolve({
+              success: false,
+              message:
+                "Upload timed out."
+            });
+          };
+
+          xhr.send(
+            formData
+          );
+        }
+      );
+    }
+
+
+    async function galleryRunUploadQueue() {
+
+      let nextIndex = 0;
+
+      async function worker() {
+
+        while (true) {
+
+          const index =
+            nextIndex++;
+
+          if (
+            index >=
+            galleryUploadItems.length
+          ) {
+            return;
+          }
+
+          const item =
+            galleryUploadItems[index];
+
+          if (
+            item.status !==
+            "pending"
+          ) {
+            continue;
+          }
+
+          item.status =
+            "uploading";
+
+          galleryRenderPreviews();
+
+          await galleryUploadFile(
+            item
+          );
+
+          galleryRenderPreviews();
+          galleryUpdateSummary();
+        }
+      }
+
+      const workers = [];
+
+      const workerCount =
+        Math.min(
+          GALLERY_CONCURRENCY,
+          galleryUploadItems.length
+        );
+
+      for (
+        let i = 0;
+        i < workerCount;
+        i++
+      ) {
+
+        workers.push(
+          worker()
+        );
+      }
+
+      await Promise.all(
+        workers
+      );
+    }
+
+
+    async function galleryUploadSelected() {
+
+      const uploadBtn =
+        document.getElementById(
+          "uploadBtn"
+        );
+
+      const albumSelect =
+        document.getElementById(
+          "galleryAlbum"
+        );
+
+      const categorySelect =
+        document.getElementById(
+          "galleryCategory"
+        );
+
+      if (
+        !galleryUploadItems.length
+      ) {
+
+        showToast(
+          "Please select photos first.",
+          "error"
+        );
+
+        return;
+      }
+
+      if (
+        !albumSelect ||
+        !albumSelect.value
+      ) {
+
+        showToast(
+          "Please select or create an album.",
+          "error"
+        );
+
+        return;
+      }
+
+      if (
+        albumSelect.value ===
+        "__new__"
+      ) {
+
+        const newAlbum =
+          document
+            .getElementById(
+              "galleryNewAlbum"
+            )
+            ?.value
+            .trim();
+
+        if (!newAlbum) {
+
           showToast(
-            "Title, category aur image required hai.",
+            "Please enter a new album name.",
             "error"
           );
 
           return;
-
         }
+      }
 
+      if (
+        !categorySelect ||
+        !categorySelect.value
+      ) {
 
-        const formData =
-          new FormData();
-
-
-        formData.append(
-          "title",
-          title
+        showToast(
+          "Please select a category.",
+          "error"
         );
 
-        formData.append(
-          "category",
-          category
-        );
+        return;
+      }
 
-        formData.append(
-          "image",
-          image
-        );
-
-
+      if (uploadBtn) {
         uploadBtn.disabled =
           true;
+      }
 
-        uploadBtn.textContent =
-          "Uploading...";
+      try {
 
+        await galleryRunUploadQueue();
 
-        try {
+        const failed =
+          galleryUploadItems.filter(
+            item =>
+              item.status ===
+              "failed"
+          ).length;
 
-          await apiFetch(
-            "/api/admin/gallery",
-            {
-              method: "POST",
-              body: formData
-            }
-          );
+        const success =
+          galleryUploadItems.filter(
+            item =>
+              item.status ===
+              "success"
+          ).length;
 
+        galleryRenderPreviews();
+        galleryUpdateSummary();
 
-          showToast(
-            "Photo successfully uploaded."
-          );
-
-
-          galleryForm.reset();
-
-          await loadGallery();
-
-
-        } catch (error) {
-
-          console.error(
-            "Upload error:",
-            error
-          );
-
+        if (failed) {
 
           showToast(
-            error.message ||
-            "Upload failed.",
+            success +
+            " uploaded, " +
+            failed +
+            " failed.",
             "error"
           );
 
-        } finally {
+        } else {
 
-          uploadBtn.disabled =
-            false;
-
-          uploadBtn.textContent =
-            "Upload Photo";
-
+          showToast(
+            success +
+            " photos uploaded successfully.",
+            "success"
+          );
         }
 
+        await loadGallery();
+
+      } catch (error) {
+
+        console.error(
+          "Gallery upload error:",
+          error
+        );
+
+        showToast(
+          error.message ||
+          "Gallery upload failed.",
+          "error"
+        );
+
+      } finally {
+
+        if (uploadBtn) {
+          uploadBtn.disabled =
+            false;
+        }
       }
-    );
+    }
 
-
-    /* =========================
-       DELETE GALLERY
-    ========================== */
 
     async function deleteGallery(
       id
@@ -2122,29 +3416,52 @@
           "Are you sure you want to delete this photo?"
         );
 
-
       if (!confirmed) {
         return;
       }
 
-
       try {
 
-        await apiFetch(
-          `/api/admin/gallery/${id}`,
-          {
-            method: "DELETE"
-          }
-        );
+        const response =
+          await apiFetch(
+            "/api/admin/gallery/" +
+            encodeURIComponent(id),
+            {
+              method: "DELETE"
+            }
+          );
 
+        const data =
+          await response.json();
+
+        if (
+          !response.ok ||
+          !data.success
+        ) {
+          throw new Error(
+            data.message ||
+            "Unable to delete photo."
+          );
+        }
 
         showToast(
-          "Gallery photo deleted."
+          "Photo deleted successfully.",
+          "success"
         );
 
+        if (
+          galleryActiveAlbum &&
+          galleryActiveAlbum.album
+        ) {
 
-        await loadGallery();
+          await openAdminGalleryAlbum(
+            galleryActiveAlbum.album.id
+          );
 
+        } else {
+
+          await loadGallery();
+        }
 
       } catch (error) {
 
@@ -2153,615 +3470,235 @@
           error
         );
 
-
         showToast(
           error.message ||
           "Unable to delete photo.",
           "error"
         );
-
       }
-
     }
 
 
-    /* =========================
-       ENQUIRIES
-    ========================== */
-
-    let enquiriesData = [];
-
-
-    async function loadEnquiries() {
-
-      const container =
-        document.getElementById(
-          "enquiriesTable"
-        );
-
-
-      container.innerHTML =
-        `<div class="loading">
-           Loading enquiries...
-         </div>`;
-
-
-      try {
-
-        const data =
-          await apiFetch(
-            "/api/enquiries"
-          );
-
-
-        enquiriesData =
-          data.enquiries || [];
-
-
-        updateStats();
-
-
-        renderEnquiries(
-          container,
-          enquiriesData
-        );
-
-
-        renderRecentEnquiries();
-
-
-      } catch (error) {
-
-        console.error(
-          "Enquiries error:",
-          error
-        );
-
-
-        container.innerHTML =
-          `<div class="empty">
-             Unable to load enquiries.
-           </div>`;
-
-      }
-
-    }
-
-
-    function updateStats() {
-
+    const galleryForm =
       document.getElementById(
-        "totalEnquiries"
-      ).textContent =
-        enquiriesData.length;
+        "galleryForm"
+      );
 
-
+    const galleryImageInput =
       document.getElementById(
-        "newEnquiries"
-      ).textContent =
-        enquiriesData.filter(
-          item =>
-            item.status === "New"
-        ).length;
+        "galleryImage"
+      );
 
-
+    const galleryAlbumSelect =
       document.getElementById(
-        "completedEnquiries"
-      ).textContent =
-        enquiriesData.filter(
-          item =>
-            item.status === "Completed"
-        ).length;
-
-    }
-
-
-    function renderEnquiries(
-      container,
-      items
-    ) {
-
-      if (!items.length) {
-
-        container.innerHTML =
-          `<div class="empty">
-             <div class="empty-icon">✉</div>
-             <div>No enquiries found.</div>
-           </div>`;
-
-        return;
-
-      }
-
-
-      container.innerHTML = `
-        <table>
-
-          <thead>
-
-            <tr>
-
-              <th>
-                Customer
-              </th>
-
-              <th>
-                Service
-              </th>
-
-              <th>
-                Preferred Date
-              </th>
-
-              <th>
-                Requirement
-              </th>
-
-              <th>
-                Message
-              </th>
-
-              <th>
-                Status
-              </th>
-
-              <th>
-                Action
-              </th>
-
-            </tr>
-
-          </thead>
-
-          <tbody>
-
-            ${items.map(
-              item => {
-
-                const preferredDate =
-                  item.preferred_date
-                    ? new Date(
-                        item.preferred_date
-                      ).toLocaleDateString(
-                        "en-IN"
-                      )
-                    : "-";
-
-
-                return `
-                  <tr>
-
-                    <td>
-
-                      <div class="customer-name">
-                        ${escapeHtml(item.name)}
-                      </div>
-
-                      <div class="mobile">
-                        ${escapeHtml(item.mobile)}
-                      </div>
-
-                    </td>
-
-
-                    <td>
-                      ${escapeHtml(item.service)}
-                    </td>
-
-
-                    <td>
-                      ${preferredDate}
-                    </td>
-
-
-                    <td>
-                      ${escapeHtml(item.requirement || "-")}
-                    </td>
-
-
-                    <td class="message-cell">
-                      ${escapeHtml(item.message || "-")}
-                    </td>
-
-
-                    <td>
-
-                      <select
-                        class="status-select"
-                        onchange="updateEnquiryStatus(
-                          ${Number(item.id)},
-                          this.value
-                        )"
-                      >
-
-                        <option
-                          value="New"
-                          ${
-                            item.status === "New"
-                              ? "selected"
-                              : ""
-                          }
-                        >
-                          New
-                        </option>
-
-                        <option
-                          value="Contacted"
-                          ${
-                            item.status === "Contacted"
-                              ? "selected"
-                              : ""
-                          }
-                        >
-                          Contacted
-                        </option>
-
-                        <option
-                          value="Completed"
-                          ${
-                            item.status === "Completed"
-                              ? "selected"
-                              : ""
-                          }
-                        >
-                          Completed
-                        </option>
-
-                      </select>
-
-                    </td>
-
-
-                    <td>
-
-                      <button
-                        class="delete-small"
-                        onclick="deleteEnquiry(
-                          ${Number(item.id)}
-                        )"
-                      >
-                        Delete
-                      </button>
-
-                    </td>
-
-                  </tr>
-                `;
-
-              }
-            ).join("")}
-
-          </tbody>
-
-        </table>
-      `;
-
-    }
-
-
-    function renderRecentEnquiries() {
-
-      const container =
-        document.getElementById(
-          "recentEnquiries"
-        );
-
-
-      const items =
-        enquiriesData.slice(
-          0,
-          5
-        );
-
-
-      if (!items.length) {
-
-        container.innerHTML =
-          `<div class="empty">
-             <div class="empty-icon">✉</div>
-             <div>No enquiries yet.</div>
-           </div>`;
-
-        return;
-
-      }
-
-
-      container.innerHTML = `
-        <div class="table-wrap">
-
-          <table>
-
-            <thead>
-
-              <tr>
-
-                <th>
-                  Customer
-                </th>
-
-                <th>
-                  Service
-                </th>
-
-                <th>
-                  Date
-                </th>
-
-                <th>
-                  Status
-                </th>
-
-              </tr>
-
-            </thead>
-
-            <tbody>
-
-              ${items.map(
-                item => {
-
-                  const date =
-                    item.created_at
-                      ? new Date(
-                          item.created_at
-                        ).toLocaleDateString(
-                          "en-IN"
-                        )
-                      : "-";
-
-
-                  return `
-                    <tr>
-
-                      <td>
-                        <div class="customer-name">
-                          ${escapeHtml(item.name)}
-                        </div>
-
-                        <div class="mobile">
-                          ${escapeHtml(item.mobile)}
-                        </div>
-                      </td>
-
-                      <td>
-                        ${escapeHtml(item.service)}
-                      </td>
-
-                      <td>
-                        ${date}
-                      </td>
-
-                      <td>
-                        ${escapeHtml(item.status || "New")}
-                      </td>
-
-                    </tr>
-                  `;
-
-                }
-              ).join("")}
-
-            </tbody>
-
-          </table>
-
-        </div>
-      `;
-
-    }
-
-
-    /* =========================
-       UPDATE STATUS
-    ========================== */
-
-    async function updateEnquiryStatus(
-      id,
-      status
-    ) {
-
-      try {
-
-        await apiFetch(
-          `/api/enquiries/${id}/status`,
-          {
-            method: "PATCH",
-
-            headers: {
-              "Content-Type":
-                "application/json"
-            },
-
-            body: JSON.stringify({
-              status
-            })
-
-          }
-        );
-
-
-        showToast(
-          "Enquiry status updated."
-        );
-
-
-        await loadEnquiries();
-
-
-      } catch (error) {
-
-        console.error(
-          "Status update error:",
-          error
-        );
-
-
-        showToast(
-          error.message ||
-          "Status update failed.",
-          "error"
-        );
-
-      }
-
-    }
-
-
-    /* =========================
-       DELETE ENQUIRY
-    ========================== */
-
-    async function deleteEnquiry(
-      id
-    ) {
-
-      const confirmed =
-        confirm(
-          "Are you sure you want to delete this enquiry?"
-        );
-
-
-      if (!confirmed) {
-        return;
-      }
-
-
-      try {
-
-        await apiFetch(
-          `/api/enquiries/${id}`,
-          {
-            method: "DELETE"
-          }
-        );
-
-
-        showToast(
-          "Enquiry deleted."
-        );
-
-
-        await loadEnquiries();
-
-
-      } catch (error) {
-
-        console.error(
-          "Delete enquiry error:",
-          error
-        );
-
-
-        showToast(
-          error.message ||
-          "Unable to delete enquiry.",
-          "error"
-        );
-
-      }
-
-    }
-
-
-    /* =========================
-       BUTTON ACTIONS
-    ========================== */
-
-    document
-      .getElementById(
+        "galleryAlbum"
+      );
+
+    const newAlbumField =
+      document.getElementById(
+        "newAlbumField"
+      );
+
+    const galleryClearBtn =
+      document.getElementById(
+        "galleryClearBtn"
+      );
+
+    const refreshGalleryBtn =
+      document.getElementById(
         "refreshGalleryBtn"
-      )
-      .addEventListener(
-        "click",
-        loadGallery
       );
 
 
-    document
-      .getElementById(
-        "refreshEnquiriesBtn"
-      )
-      .addEventListener(
-        "click",
-        loadEnquiries
-      );
+    if (galleryAlbumSelect) {
 
-
-    document
-      .getElementById(
-        "viewAllEnquiriesBtn"
-      )
-      .addEventListener(
-        "click",
+      galleryAlbumSelect.addEventListener(
+        "change",
         () => {
 
-          openSection(
-            "enquiries"
-          );
-
-        }
-      );
-
-
-    document
-      .getElementById(
-        "viewGalleryBtn"
-      )
-      .addEventListener(
-        "click",
-        () => {
-
-          openSection(
-            "gallery"
-          );
-
-        }
-      );
-
-
-    /* =========================
-       LOGOUT
-    ========================== */
-
-    document
-      .getElementById(
-        "logoutBtn"
-      )
-      .addEventListener(
-        "click",
-        () => {
-
-          const confirmed =
-            confirm(
-              "Logout from admin dashboard?"
-            );
-
-
-          if (!confirmed) {
+          if (!newAlbumField) {
             return;
           }
 
-
-          localStorage.removeItem(
-            "adminToken"
-          );
-
-          localStorage.removeItem(
-            "adminUser"
-          );
-
-
-          window.location.href =
-            "admin-login.html";
-
+          newAlbumField.style.display =
+            galleryAlbumSelect.value ===
+            "__new__"
+              ? "block"
+              : "none";
         }
       );
+    }
 
 
-    /* =========================
-       INITIAL LOAD
-    ========================== */
+    if (galleryImageInput) {
+
+      galleryImageInput.addEventListener(
+        "change",
+        event => {
+
+          const files =
+            Array.from(
+              event.target.files ||
+              []
+            );
+
+          if (!files.length) {
+            return;
+          }
+
+          const remaining =
+            GALLERY_MAX_FILES -
+            galleryUploadItems.length;
+
+          if (
+            files.length >
+            remaining
+          ) {
+
+            showToast(
+              "Maximum 50 photos allowed per batch.",
+              "error"
+            );
+          }
+
+          const selected =
+            files.slice(
+              0,
+              Math.max(
+                0,
+                remaining
+              )
+            );
+
+          selected.forEach(
+            file => {
+
+              if (
+                ![
+                  "image/jpeg",
+                  "image/png",
+                  "image/webp"
+                ].includes(
+                  file.type
+                )
+              ) {
+
+                showToast(
+                  file.name +
+                  " is not a supported image.",
+                  "error"
+                );
+
+                return;
+              }
+
+              if (
+                file.size >
+                GALLERY_MAX_SIZE
+              ) {
+
+                showToast(
+                  file.name +
+                  " exceeds 20MB.",
+                  "error"
+                );
+
+                return;
+              }
+
+              galleryUploadItems.push({
+                id:
+                  crypto.randomUUID(),
+
+                file,
+
+                title:
+                  galleryGetTitle(
+                    file
+                  ),
+
+                previewUrl:
+                  URL.createObjectURL(
+                    file
+                  ),
+
+                progress: 0,
+
+                progressBytes: 0,
+
+                status:
+                  "pending"
+              });
+            }
+          );
+
+          event.target.value =
+            "";
+
+          galleryRenderPreviews();
+          galleryUpdateSummary();
+        }
+      );
+    }
+
+
+    if (galleryForm) {
+
+      galleryForm.addEventListener(
+        "submit",
+        async event => {
+
+          event.preventDefault();
+
+          await galleryUploadSelected();
+        }
+      );
+    }
+
+
+    if (galleryClearBtn) {
+
+      galleryClearBtn.addEventListener(
+        "click",
+        () => {
+
+          galleryUploadItems.forEach(
+            item => {
+
+              URL.revokeObjectURL(
+                item.previewUrl
+              );
+            }
+          );
+
+          galleryUploadItems = [];
+
+          if (galleryImageInput) {
+            galleryImageInput.value =
+              "";
+          }
+
+          galleryRenderPreviews();
+          galleryUpdateSummary();
+        }
+      );
+    }
+
+
+    if (refreshGalleryBtn) {
+
+      refreshGalleryBtn.addEventListener(
+        "click",
+        async () => {
+
+          galleryActiveAlbum = null;
+
+          await loadGallery();
+        }
+      );
+    }
+
+
 
     async function initialize() {
 
