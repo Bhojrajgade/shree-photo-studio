@@ -2746,7 +2746,7 @@
                 <tr>
                   <td>${item.name || "-"}</td>
                   <td>${item.service || "-"}</td>
-                  <td>${item.event_date || item.date || "-"}</td>
+                  <td>${item.event_date || item.date || (item.created_at ? new Date(item.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-")}</td>
                   <td>
                     <span class="status ${String(item.status || "New").toLowerCase()}">
                       ${item.status || "New"}
