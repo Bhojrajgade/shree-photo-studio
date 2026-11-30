@@ -1999,6 +1999,30 @@ async function getOrCreateGalleryAlbum(albumName, category) {
 }
 
 app.get(
+  "/api/gallery/count",
+  async (req, res) => {
+    try {
+      const result = await pool.query(`
+        SELECT COUNT(*)::INTEGER AS count
+        FROM gallery
+      `);
+
+      return res.json({
+        success: true,
+        count: result.rows[0].count
+      });
+    } catch (error) {
+      console.error("Gallery count error:", error);
+
+      return res.status(500).json({
+        success: false,
+        message: "Unable to load gallery count."
+      });
+    }
+  }
+);
+
+app.get(
   "/api/gallery",
   async (req, res) => {
     try {
