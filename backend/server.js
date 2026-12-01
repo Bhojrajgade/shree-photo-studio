@@ -1,4 +1,4 @@
-require("dotenv").config();
+ï»¿require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
@@ -146,7 +146,6 @@ const supabase = createClient(
   SUPABASE_URL,
   SUPABASE_SERVICE_ROLE_KEY
 );
-
 const allowedOrigins = [
   "https://shree-photo-studio-1.onrender.com",
   "http://localhost:3000",
@@ -155,20 +154,33 @@ const allowedOrigins = [
   "http://127.0.0.1:5500"
 ];
 
-app.use(cors({
+const corsOptions = {
   origin: function (origin, callback) {
-    if (!origin) {
-      return callback(null, true);
-    }
-
-    if (allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
 
     return callback(new Error("Not allowed by CORS"));
   },
-  credentials: true
-}));
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS"
+  ],
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization"
+  ],
+  credentials: true,
+  optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -789,7 +801,7 @@ app.post(
               </p>
 
               <p>
-                — Shree Photo Studio Security
+                ï¿½ Shree Photo Studio Security
               </p>
             </div>
           `,
@@ -1160,7 +1172,7 @@ app.post(
               </p>
 
               <p>
-                — Shree Photo Studio Security
+                ï¿½ Shree Photo Studio Security
               </p>
             </div>
           `,
