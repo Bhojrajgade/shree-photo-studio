@@ -1042,6 +1042,58 @@
       cursor: pointer;
       font-size: 23px;
     }
+    .lightbox-controls {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1002;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      background: rgba(20, 20, 20, 0.72);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .lightbox-controls button {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-controls button:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .lightbox-controls button:active {
+      transform: scale(0.94);
+    }
+
+    .lightbox-controls #lightboxZoomReset {
+      width: 58px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .lightbox-controls {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
 
     /* =====================================================
        FLOATING ACTIONS
@@ -2316,9 +2368,9 @@
     <button
       class="lightbox-close"
       id="lightboxClose"
-      aria-label="??? ???"
+      aria-label="Close photo"
     >
-      ?
+      &times;
     </button>
 
     <div
@@ -2331,7 +2383,7 @@
         id="lightboxZoomOut"
         aria-label="Zoom out"
       >
-        ?
+        &minus;
       </button>
 
       <button

@@ -2199,14 +2199,14 @@ app.post(
         );
 
       uploadedFullUrl =
-        await uploadToSupabase(
+        await uploadFileToSupabase(
           optimizedPath,
           `gallery/gallery-${uniqueId}.webp`,
           "image/webp"
         );
 
       uploadedThumbnailUrl =
-        await uploadToSupabase(
+        await uploadFileToSupabase(
           thumbnailPath,
           `gallery/thumbnails/gallery-${uniqueId}-thumb.webp`,
           "image/webp"
